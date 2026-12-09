@@ -2002,6 +2002,12 @@ button.due-tag {
 }
 
 .compare-text {
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: pre-wrap;
+  font-family: var(--font-sans);
   font-size: 13px;
   color: var(--muted);
   line-height: 1.65;
