@@ -5095,7 +5095,7 @@
 
   function readSession() {
     try {
-      var raw = window.localStorage.getItem(SESSION_KEY);
+      var raw = window.sessionStorage.getItem(SESSION_KEY);
       var parsed = raw ? JSON.parse(raw) : null;
       return parsed && parsed.signedIn ? parsed : null;
     } catch (error) {
@@ -5105,7 +5105,7 @@
 
   function writeSession(account) {
     try {
-      window.localStorage.setItem(
+      window.sessionStorage.setItem(
         SESSION_KEY,
         JSON.stringify({ signedIn: true, account: account, at: Date.now() })
       );
@@ -5114,7 +5114,7 @@
 
   function clearSession() {
     try {
-      window.localStorage.removeItem(SESSION_KEY);
+      window.sessionStorage.removeItem(SESSION_KEY);
     } catch (error) {}
   }
 

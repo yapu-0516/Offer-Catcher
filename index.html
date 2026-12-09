@@ -35,8 +35,9 @@
           if (saved && saved.settings && saved.settings.theme === "dark") {
             document.documentElement.dataset.theme = "dark";
           }
+          localStorage.removeItem("offer_catcher_session_v1");
           var session = JSON.parse(
-            localStorage.getItem("offer_catcher_session_v1") || "null"
+            sessionStorage.getItem("offer_catcher_session_v1") || "null"
           );
           document.documentElement.dataset.auth =
             session && session.signedIn ? "signed-in" : "guest";
