@@ -5316,61 +5316,144 @@
       route: "dashboard",
       selectors: [".dashboard-hero", ".dashboard-grid"],
       icon: "home",
-      title: "今日工作台",
-      text: "一屏看完求职全貌：待推进事项、投递漏斗、本周目标与信息缺口都在这一页。演示数据以武大遥感专业应届生为例，随时可以换成你自己的记录。",
+      short: "工作台",
+      title: "打开工作台，先看今天做什么",
+      text: "首屏先给出今天最该推进的事项，同时显示本周投递目标和最近的 Offer 截止日。",
+      duration: 8000,
+    },
+    {
+      route: "dashboard",
+      selectors: [".dashboard-grid"],
+      icon: "chart",
+      short: "今日事项",
+      title: "待办、缺口、材料和漏斗同步更新",
+      text: "逾期事项优先显示。信息缺口可以直接打开投递记录，材料清单、漏斗和最近投递都来自同一份数据。",
+      duration: 8000,
     },
     {
       route: "applications",
       selectors: ["#applicationBoard", ".kanban-grid"],
       icon: "kanban",
-      title: "投递看板",
-      text: "已投、笔试、面试、Offer、拒绝五个阶段从左到右推进。拖动卡片即可更新阶段，每张卡片都标着下一件事和截止日期。",
+      short: "投递看板",
+      title: "五个阶段，在同一条投递记录里推进",
+      text: "已投、笔试、面试、Offer 和拒绝按列排列。拖动卡片即可更新阶段，每张卡片保留下一步和跟进日期。",
+      duration: 7500,
+    },
+    {
+      route: "applications",
+      selectors: [".toolbar", ".panel.toolbar"],
+      icon: "search",
+      short: "筛选导出",
+      title: "搜索、筛选、排序和 CSV 导出都在这里",
+      text: "可以按公司、岗位、城市或备注搜索，也能筛选阶段和排序。导出的 CSV 带 BOM，Excel 直接打开不乱码。",
+      duration: 7000,
     },
     {
       route: "resumes",
-      selectors: [".resume-card", ".page-intro"],
+      selectors: [".resume-grid", ".resume-card"],
       icon: "file",
-      title: "简历版本库",
-      text: "一份简历只适配一类岗位。这里保留多个版本、标记默认版本，可以对比两个版本的正文差异，也能一键生成打印版。演示数据里准备了「遥感研发」和「GIS 应用」两个方向。",
+      short: "简历版本",
+      title: "一份简历只解决一类岗位",
+      text: "多个版本可以设默认、复制和双版本对比。每个版本都能生成打印页或另存为 PDF。",
+      duration: 7500,
     },
     {
       route: "interviews",
-      selectors: [".interview-card", ".page-intro"],
+      selectors: [".interview-grid", ".interview-card"],
       icon: "mic",
-      title: "面试与复盘",
-      text: "每轮面试的准备问题、面试记录和复盘结论都留在这里。「准备单」生成可打印的面试备忘，「导出日历」把面试时间写成 .ics 文件，可以直接导入日历应用。",
+      short: "面试复盘",
+      title: "准备题、面试记录和复盘放在一起",
+      text: "每轮面试关联具体投递。准备单可以打印，复盘结论会留在记录里，下一次遇到相似岗位可以直接复用。",
+      duration: 7500,
+    },
+    {
+      route: "interviews",
+      selectors: ["[data-action='export-calendar']"],
+      icon: "calendar",
+      short: "面试日历",
+      title: "把面试时间直接加入系统日历",
+      text: "导出 .ics 后可以导入系统日历或其他日历应用。有具体时间的面试生成日程，没有时间的记录生成全天事件。",
+      duration: 7000,
     },
     {
       route: "offers",
-      selectors: [".offer-decision-bar", ".offer-matrix", ".page-intro"],
+      selectors: [".offer-decision-bar"],
       icon: "scale",
-      title: "Offer 决策台",
-      text: "多个 Offer 同时到手时，按成长空间、薪资福利、城市生活等维度加权打分，排名实时更新，页面还会标出最早的截止日，避免错过回复窗口。",
+      short: "Offer 推荐",
+      title: "多个 Offer 先看当前推荐和截止日",
+      text: "系统按当前权重自动排序，并提示最早回复截止日。推荐只是辅助，签约条款和试用期条件仍需要核对。",
+      duration: 7500,
+    },
+    {
+      route: "offers",
+      selectors: [".offer-matrix", ".offer-weight-grid"],
+      icon: "chart",
+      short: "条件对比",
+      title: "用同一张矩阵比较条件、薪资和顾虑",
+      text: "成长空间、薪资福利、稳定性、城市生活和工作节奏都可以调整权重。修改后排名会实时更新。",
+      duration: 7500,
     },
     {
       route: "assistant",
-      selectors: [".coach-actions", ".page-intro"],
+      aiTab: "resume",
+      selectors: [".coach-actions", ".ai-tabs"],
       icon: "sparkles",
-      title: "AI 求职教练",
-      text: "简历诊断、岗位匹配、自我介绍与求职信、面试题和 AI 模拟面试五个场景。「本地分析」不联网也能用；配置 OpenAI 兼容接口后支持流式输出和多轮追问，AI 面试官还能按题量逐题提问、逐题点评，生成中可以随时停止。",
+      short: "AI 教练",
+      title: "五类求职内容，共用同一份事实",
+      text: "简历诊断、岗位匹配、介绍与求职信、面试题和模拟面试集中在一页。本地分析不联网也能运行。",
+      duration: 8000,
+    },
+    {
+      route: "assistant",
+      aiTab: "mock",
+      selectors: [".mock-panel", "#mockChat"],
+      icon: "mic",
+      short: "模拟面试",
+      title: "AI 面试官逐题提问并点评",
+      text: "按简历和 JD 出题，回答后先点评再追问。整场记录可以保存到面试模块，生成中也能随时停止。",
+      duration: 8000,
     },
     {
       selectors: ["#commandButton"],
       icon: "search",
-      title: "全局搜索",
-      text: "任意页面按 Ctrl+K（macOS 为 Cmd+K）或点击顶部搜索按钮，可以直接定位投递、简历正文、面试题和复盘笔记。巡览结束后，它会一直在顶栏待命。",
+      short: "全局搜索",
+      title: "一次搜索定位投递、简历和面试内容",
+      text: "按 Ctrl+K 或点击顶部搜索，可以直接找到公司、岗位、简历正文、准备题和复盘笔记。",
+      duration: 7000,
     },
     {
       route: "data",
-      selectors: ["form[data-form='ai-settings']", ".panel"],
-      icon: "settings",
-      title: "数据与设置",
-      text: "求职目标、AI 接口和本地备份都在这里。JSON 备份可以随时导出带走；API Key 只保存在当前浏览器，不会进入备份文件。",
+      selectors: ["form[data-form='profile']"],
+      icon: "user",
+      short: "求职资料",
+      title: "个人资料会进入工作台和提示词上下文",
+      text: "姓名、学校、专业、目标岗位、目标城市和每周投递目标都在这张表单里维护。",
+      duration: 7500,
+    },
+    {
+      route: "data",
+      selectors: ["form[data-form='ai-settings']"],
+      icon: "server",
+      short: "AI 设置",
+      title: "本地服务一键启用，也可以手动填接口",
+      text: "使用本机服务时可以直接读取服务端 Key。浏览器内填写的 Key 只留在当前设备，不进入 JSON 备份。",
+      duration: 8000,
+    },
+    {
+      route: "data",
+      selectors: [".backup-actions"],
+      icon: "database",
+      short: "本地备份",
+      title: "数据可以带走，也可以完整恢复",
+      text: "JSON 备份包含简历、投递、面试和设置，不包含 API Key。数据页同时提供 CSV 和面试日历导出。",
+      duration: 7500,
     },
     {
       icon: "check",
-      title: "演示完成",
-      text: "刚才走过的就是 Offer 捕手的主线：工作台、投递看板、简历版本、面试复盘、Offer 决策、AI 教练、全局搜索与本地数据。所有数据都只保存在本机浏览器里，现在可以点右上角「新增投递」，录入你自己的第一条记录。",
+      short: "完成",
+      title: "完整功能演示结束",
+      text: "这次自动走过了工作台、投递、简历、面试、Offer、AI 教练、搜索、个人资料、AI 设置和本地备份。",
+      duration: 7000,
     },
   ];
 
@@ -5381,6 +5464,10 @@
     spotlight: null,
     card: null,
     flow: null,
+    autoTimer: null,
+    tickTimer: null,
+    paused: false,
+    hoverPaused: false,
   };
 
   function tourIsActive() {
@@ -5404,15 +5491,14 @@
   function tourBuildDom() {
     var overlay = document.createElement("div");
     overlay.className = "tour-overlay";
-    overlay.addEventListener("click", tourNext);
     var spotlight = document.createElement("div");
     spotlight.className = "tour-spotlight";
-    spotlight.addEventListener("click", tourNext);
     var card = document.createElement("div");
     card.className = "tour-card";
     card.setAttribute("role", "dialog");
     card.setAttribute("aria-modal", "true");
     card.setAttribute("aria-label", "功能演示");
+    card.setAttribute("aria-live", "polite");
     card.tabIndex = -1;
     card.addEventListener("click", function (event) {
       var button = event.target.closest("[data-tour]");
@@ -5420,16 +5506,26 @@
       var which = button.dataset.tour;
       if (which === "next") tourNext();
       else if (which === "prev") tourPrev();
+      else if (which === "toggle") tourTogglePause();
       else if (which === "skip") tourEnd();
+    });
+    card.addEventListener("mouseenter", function () {
+      tourState.hoverPaused = true;
+      tourClearAuto();
+      tourUpdateAutoState();
+    });
+    card.addEventListener("mouseleave", function () {
+      tourState.hoverPaused = false;
+      tourScheduleAuto();
     });
     var flow = document.createElement("div");
     flow.className = "tour-flow";
     flow.setAttribute("role", "region");
-    flow.setAttribute("aria-label", "演示工作流");
+    flow.setAttribute("aria-label", "自动演示进度");
     flow.innerHTML =
       '<div class="tour-flow-head"><span class="flow-head-title">' +
       icon("workflow") +
-      '演示工作流</span><span class="tour-flow-meta"></span></div>' +
+      '自动演示</span><span class="tour-flow-meta"></span></div>' +
       '<div class="flow-rail flow-rail-compact"></div>';
     tourState.overlay = overlay;
     tourState.spotlight = spotlight;
@@ -5441,16 +5537,65 @@
     document.body.appendChild(card);
   }
 
+  function renderTourFlow(container, activeIndex) {
+    if (!container) return;
+    var html = "";
+    TOUR_STEPS.forEach(function (step, index) {
+      var state =
+        index < activeIndex ? "done" : index === activeIndex ? "active" : "pending";
+      if (index > 0) {
+        html +=
+          '<span class="flow-edge" data-done="' +
+          (index <= activeIndex ? "true" : "false") +
+          '" aria-hidden="true"></span>';
+      }
+      html +=
+        '<div class="flow-node" data-state="' +
+        state +
+        '"><span class="flow-port flow-port-in" aria-hidden="true"></span>' +
+        '<span class="flow-node-icon">' +
+        icon(step.icon) +
+        '</span><span class="flow-node-copy"><strong>' +
+        escapeHtml(step.short || step.title) +
+        "</strong></span>" +
+        '<span class="flow-port flow-port-out" aria-hidden="true"></span></div>';
+    });
+    container.innerHTML = html;
+    var active = container.querySelector('.flow-node[data-state="active"]');
+    if (active && container.scrollWidth > container.clientWidth) {
+      var nodeRect = active.getBoundingClientRect();
+      var railRect = container.getBoundingClientRect();
+      var left =
+        container.scrollLeft +
+        (nodeRect.left - railRect.left) -
+        (container.clientWidth - nodeRect.width) / 2;
+      container.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    }
+  }
+
   function tourRenderCard(step, index) {
     var isLast = index === TOUR_STEPS.length - 1;
     var isFirst = index === 0;
+    var paused = tourState.paused || tourState.hoverPaused;
     tourState.card.innerHTML =
       '<div class="tour-card-top">' +
       '<span class="tour-step-badge">' + icon(step.icon) + (index + 1) + " / " + TOUR_STEPS.length + "</span>" +
-      '<button class="tour-skip" type="button" data-tour="skip">跳过演示</button>' +
+      '<span class="tour-top-actions"><button class="tour-pause" type="button" data-tour="toggle" aria-pressed="' +
+      (tourState.paused ? "true" : "false") +
+      '">' +
+      (paused ? "继续自动演示" : "暂停自动演示") +
+      '</button><button class="tour-skip" type="button" data-tour="skip">退出</button></span>' +
       "</div>" +
       '<h3 class="tour-title">' + escapeHtml(step.title) + "</h3>" +
       '<p class="tour-text">' + escapeHtml(step.text) + "</p>" +
+      '<div class="tour-progress" role="progressbar" aria-label="本页自动播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="tour-progress-fill"></span></div>' +
+      '<p class="tour-auto-hint">' +
+      (tourState.hoverPaused
+        ? "指针停留时已暂停，移开后继续"
+        : tourState.paused
+          ? "自动播放已暂停"
+          : "自动播放中，悬停可暂停") +
+      "</p>" +
       '<div class="tour-card-actions">' +
       '<button class="button button-secondary button-sm" type="button" data-tour="prev"' +
       (isFirst ? ' style="visibility:hidden"' : "") +
@@ -5459,18 +5604,12 @@
       (isLast ? "完成演示" : "下一步") +
       "</button>" +
       "</div>";
+    tourState.card.classList.toggle("is-paused", paused);
     if (tourState.flow) {
-      var flowIndex = index + 2;
-      renderFlowRail(
-        tourState.flow.querySelector(".flow-rail"),
-        flowIndex,
-        flowIndex,
-        true
-      );
+      renderTourFlow(tourState.flow.querySelector(".flow-rail"), index);
       var meta = tourState.flow.querySelector(".tour-flow-meta");
       if (meta) {
-        meta.textContent =
-          "执行中 " + (flowIndex + 1) + " / " + WORKFLOW_STEPS.length;
+        meta.textContent = String(index + 1).padStart(2, "0") + " / " + TOUR_STEPS.length;
       }
     }
   }
@@ -5484,7 +5623,7 @@
       card.style.transform = "translate(-50%, -50%)";
       card.style.left = "50%";
       card.style.top = "50%";
-      card.style.width = "min(420px, calc(100vw - 24px))";
+      card.style.width = "min(520px, calc(100vw - 24px))";
       return;
     }
     spotlight.style.display = "block";
@@ -5500,7 +5639,7 @@
     spotlight.style.height = rect.height + pad * 2 + "px";
 
     card.style.transform = "";
-    var cardWidth = Math.min(380, window.innerWidth - 24);
+    var cardWidth = Math.min(520, window.innerWidth - 24);
     card.style.width = cardWidth + "px";
     var cardHeight = card.offsetHeight || 220;
     var left;
@@ -5525,6 +5664,78 @@
     card.focus({ preventScroll: true });
   }
 
+  function tourPrefersReducedMotion() {
+    return Boolean(
+      window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  function tourClearAuto() {
+    if (tourState.autoTimer) window.clearTimeout(tourState.autoTimer);
+    if (tourState.tickTimer) window.clearInterval(tourState.tickTimer);
+    tourState.autoTimer = null;
+    tourState.tickTimer = null;
+  }
+
+  function tourUpdateAutoState(ratio) {
+    var card = tourState.card;
+    if (!card) return;
+    var paused = tourState.paused || tourState.hoverPaused;
+    var fill = card.querySelector(".tour-progress-fill");
+    var progress = card.querySelector(".tour-progress");
+    var hint = card.querySelector(".tour-auto-hint");
+    var toggle = card.querySelector('[data-tour="toggle"]');
+    var value = Math.max(0, Math.min(1, Number(ratio) || 0));
+    card.classList.toggle("is-paused", paused);
+    if (fill) fill.style.width = Math.round(value * 100) + "%";
+    if (progress) progress.setAttribute("aria-valuenow", String(Math.round(value * 100)));
+    if (toggle) {
+      toggle.textContent = tourState.paused ? "继续自动演示" : "暂停自动演示";
+      toggle.setAttribute("aria-pressed", String(tourState.paused));
+    }
+    if (hint) {
+      var canHover =
+        window.matchMedia && window.matchMedia("(hover: hover)").matches;
+      hint.textContent = tourState.hoverPaused
+        ? "指针停留时已暂停，移开后继续"
+        : tourState.paused
+          ? "自动播放已暂停"
+          : canHover
+            ? "自动播放中，悬停可暂停"
+            : "自动播放中，可暂停";
+    }
+  }
+
+  function tourScheduleAuto() {
+    tourClearAuto();
+    if (!tourIsActive()) return;
+    if (tourState.paused || tourState.hoverPaused || document.hidden) {
+      tourUpdateAutoState(0);
+      return;
+    }
+    var step = TOUR_STEPS[tourState.index];
+    var duration = step && step.duration ? step.duration : 7000;
+    var startedAt = Date.now();
+    tourUpdateAutoState(0);
+    tourState.tickTimer = window.setInterval(function () {
+      tourUpdateAutoState((Date.now() - startedAt) / duration);
+    }, 100);
+    tourState.autoTimer = window.setTimeout(function () {
+      tourClearAuto();
+      tourNext();
+    }, duration);
+  }
+
+  function tourTogglePause() {
+    if (!tourIsActive()) return;
+    tourState.paused = !tourState.paused;
+    tourState.hoverPaused = false;
+    tourClearAuto();
+    tourUpdateAutoState(0);
+    if (!tourState.paused && !tourState.hoverPaused) tourScheduleAuto();
+  }
+
   function tourWaitRoute(route, done) {
     var settled = false;
     function finish() {
@@ -5543,16 +5754,28 @@
   function tourGoTo(index) {
     var step = TOUR_STEPS[index];
     if (!step) return;
+    tourClearAuto();
+    var tabChanged = false;
+    if (step.aiTab && ui.aiTab !== step.aiTab) {
+      ui.aiTab = step.aiTab;
+      tabChanged = true;
+    }
     tourState.index = index;
     tourRenderCard(step, index);
     var paint = function () {
-      if (tourIsActive()) tourLayout(step);
+      if (tourIsActive()) {
+        tourLayout(step);
+        tourScheduleAuto();
+      }
     };
     if (step.route && step.route !== ui.route) {
       window.location.hash = "#" + step.route;
       tourWaitRoute(step.route, function () {
         window.requestAnimationFrame(paint);
       });
+    } else if (tabChanged) {
+      renderPage();
+      window.requestAnimationFrame(paint);
     } else {
       window.requestAnimationFrame(paint);
     }
@@ -5560,6 +5783,7 @@
 
   function tourNext() {
     if (!tourIsActive()) return;
+    tourClearAuto();
     if (tourState.index >= TOUR_STEPS.length - 1) {
       tourEnd();
       return;
@@ -5569,6 +5793,7 @@
 
   function tourPrev() {
     if (!tourIsActive()) return;
+    tourClearAuto();
     tourGoTo(Math.max(0, tourState.index - 1));
   }
 
@@ -5580,8 +5805,10 @@
 
   function tourEnd() {
     if (!tourState.active) return;
+    tourClearAuto();
     tourState.active = false;
     tourState.index = -1;
+    tourState.hoverPaused = false;
     if (tourState.overlay) tourState.overlay.remove();
     if (tourState.spotlight) tourState.spotlight.remove();
     if (tourState.flow) tourState.flow.remove();
@@ -5609,6 +5836,8 @@
       renderPage();
       showToast("演示数据已加载");
     }
+    tourState.paused = tourPrefersReducedMotion();
+    tourState.hoverPaused = false;
     tourState.active = true;
     tourBuildDom();
     document.body.classList.add("is-tour");
@@ -5628,6 +5857,12 @@
         handled = true;
       } else if (event.key === "ArrowLeft") {
         tourPrev();
+        handled = true;
+      } else if (
+        (event.key === " " || event.code === "Space") &&
+        !(event.target && event.target.closest && event.target.closest("button"))
+      ) {
+        tourTogglePause();
         handled = true;
       } else if (
         event.key === "Enter" &&
@@ -5653,6 +5888,11 @@
 
   window.addEventListener("resize", tourReposition);
   window.addEventListener("scroll", tourReposition, true);
+  document.addEventListener("visibilitychange", function () {
+    if (!tourIsActive()) return;
+    if (document.hidden) tourClearAuto();
+    else tourScheduleAuto();
+  });
 
   themeButton.addEventListener("click", function () {
     state.settings.theme = state.settings.theme === "dark" ? "light" : "dark";
