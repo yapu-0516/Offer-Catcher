@@ -641,8 +641,13 @@ select.form-control {
 }
 
 .form-error {
+  display: none;
   font-size: 12px;
   color: var(--negative);
+}
+
+.field.has-error .form-error {
+  display: block;
 }
 
 .form-grid {
@@ -3684,14 +3689,15 @@ th.offer-column.is-top .offer-score-dots span.is-filled {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(15, 15, 15, 0.55);
+  background: transparent;
 }
 
 .tour-spotlight {
   position: fixed;
   z-index: 81;
-  border: 2px solid var(--accent);
+  border: 3px solid var(--accent);
   border-radius: 12px;
+  box-shadow: 0 0 0 6px var(--accent-soft);
   pointer-events: none;
 }
 
@@ -3798,6 +3804,19 @@ th.offer-column.is-top .offer-score-dots span.is-filled {
 
 .tour-card .button {
   min-height: 44px;
+}
+
+@media (min-width: 1100px) {
+  body.is-tour .modal-layer {
+    justify-content: flex-start;
+    padding-left: 24px;
+  }
+
+  body.is-tour .modal,
+  body.is-tour .modal.modal-wide {
+    max-width: min(680px, calc(100vw - 590px));
+    max-height: calc(100vh - 48px);
+  }
 }
 
 /* ==CHUNK-J== */

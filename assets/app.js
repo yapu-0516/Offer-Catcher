@@ -1587,7 +1587,9 @@
           : "待定";
         var day = date ? String(date.getDate()).padStart(2, "0") : "--";
         return (
-          '<article class="interview-card"><div class="date-tile"><strong>' +
+          '<article class="interview-card" data-interview-id="' +
+          escapeAttr(interview.id) +
+          '"><div class="date-tile"><strong>' +
           day +
           "</strong><span>" +
           escapeHtml(month) +
@@ -5314,148 +5316,319 @@
   var TOUR_STEPS = [
     {
       route: "dashboard",
-      selectors: [".dashboard-hero", ".dashboard-grid"],
+      selectors: [".hero-focus"],
       icon: "home",
-      short: "工作台",
-      title: "打开工作台，先看今天做什么",
-      text: "首屏先给出今天最该推进的事项，同时显示本周投递目标和最近的 Offer 截止日。",
-      duration: 8000,
-    },
-    {
-      route: "dashboard",
-      selectors: [".dashboard-grid"],
-      icon: "chart",
-      short: "今日事项",
-      title: "待办、缺口、材料和漏斗同步更新",
-      text: "逾期事项优先显示。信息缺口可以直接打开投递记录，材料清单、漏斗和最近投递都来自同一份数据。",
-      duration: 8000,
+      short: "看重点",
+      title: "早上先看今天最该推进什么",
+      text: "学生打开工作台，先确认最紧急的 Offer 截止日、面试准备和本周投递目标。演示结束后会恢复原始数据。",
+      duration: 5000,
     },
     {
       route: "applications",
-      selectors: ["#applicationBoard", ".kanban-grid"],
+      selectors: ["form[data-form='application']", ".tour-demo-application"],
       icon: "kanban",
-      short: "投递看板",
-      title: "五个阶段，在同一条投递记录里推进",
-      text: "已投、笔试、面试、Offer 和拒绝按列排列。拖动卡片即可更新阶段，每张卡片保留下一步和跟进日期。",
-      duration: 7500,
+      short: "新建投递",
+      title: "投递一家遥感算法岗位",
+      text: "学生填写公司、岗位、城市、薪资和下一步，保存后这条投递会出现在看板里。",
+      duration: 6000,
+      action: "createApplication",
     },
     {
       route: "applications",
-      selectors: [".toolbar", ".panel.toolbar"],
-      icon: "search",
-      short: "筛选导出",
-      title: "搜索、筛选、排序和 CSV 导出都在这里",
-      text: "可以按公司、岗位、城市或备注搜索，也能筛选阶段和排序。导出的 CSV 带 BOM，Excel 直接打开不乱码。",
-      duration: 7000,
+      selectors: [".tour-demo-application"],
+      icon: "check",
+      short: "确认记录",
+      title: "新投递已经进入已投阶段",
+      text: "卡片里保留了下一次要做的在线测评和跟进日期，学生不用另外维护表格。",
+      duration: 5000,
+    },
+    {
+      route: "applications",
+      selectors: [".kanban-column[data-drop-status='written'] .tour-demo-application"],
+      icon: "arrowRight",
+      short: "更新阶段",
+      title: "收到笔试后更新投递阶段",
+      text: "学生把这条记录从已投推进到笔试，阶段历史和更新时间会自动保留。",
+      duration: 5000,
+      action: "advanceApplication",
     },
     {
       route: "resumes",
-      selectors: [".resume-grid", ".resume-card"],
+      selectors: [".compare-grid", ".resume-grid"],
       icon: "file",
-      short: "简历版本",
-      title: "一份简历只解决一类岗位",
-      text: "多个版本可以设默认、复制和双版本对比。每个版本都能生成打印页或另存为 PDF。",
-      duration: 7500,
+      short: "对比简历",
+      title: "面试前对比两版简历",
+      text: "学生打开遥感研发和 GIS 版本，对照项目关键词、技能和岗位方向，决定这次投递使用哪一版。",
+      duration: 5500,
+      action: "compareResumes",
     },
     {
       route: "interviews",
-      selectors: [".interview-grid", ".interview-card"],
+      selectors: ["form[data-form='interview']", ".tour-demo-interview"],
       icon: "mic",
-      short: "面试复盘",
-      title: "准备题、面试记录和复盘放在一起",
-      text: "每轮面试关联具体投递。准备单可以打印，复盘结论会留在记录里，下一次遇到相似岗位可以直接复用。",
-      duration: 7500,
+      short: "安排面试",
+      title: "把笔试结果推进成一场面试",
+      text: "学生把面试关联到刚更新的投递，填写时间、轮次、方式、准备问题和信心评分。",
+      duration: 6000,
+      action: "scheduleInterview",
     },
     {
       route: "interviews",
-      selectors: ["[data-action='export-calendar']"],
-      icon: "calendar",
-      short: "面试日历",
-      title: "把面试时间直接加入系统日历",
-      text: "导出 .ics 后可以导入系统日历或其他日历应用。有具体时间的面试生成日程，没有时间的记录生成全天事件。",
-      duration: 7000,
-    },
-    {
-      route: "offers",
-      selectors: [".offer-decision-bar"],
-      icon: "scale",
-      short: "Offer 推荐",
-      title: "多个 Offer 先看当前推荐和截止日",
-      text: "系统按当前权重自动排序，并提示最早回复截止日。推荐只是辅助，签约条款和试用期条件仍需要核对。",
-      duration: 7500,
-    },
-    {
-      route: "offers",
-      selectors: [".offer-matrix", ".offer-weight-grid"],
-      icon: "chart",
-      short: "条件对比",
-      title: "用同一张矩阵比较条件、薪资和顾虑",
-      text: "成长空间、薪资福利、稳定性、城市生活和工作节奏都可以调整权重。修改后排名会实时更新。",
-      duration: 7500,
+      selectors: ["[data-print-sheet]", ".tour-demo-interview"],
+      icon: "printer",
+      short: "准备单",
+      title: "打开准备单核对面试问题",
+      text: "准备单集中显示岗位、轮次、时间、准备提纲和关联投递，可以打印或另存为 PDF。",
+      duration: 5500,
+      action: "openInterviewPrep",
     },
     {
       route: "assistant",
       aiTab: "resume",
-      selectors: [".coach-actions", ".ai-tabs"],
+      selectors: ["#aiOutputBox", ".ai-tabs"],
       icon: "sparkles",
-      short: "AI 教练",
-      title: "五类求职内容，共用同一份事实",
-      text: "简历诊断、岗位匹配、介绍与求职信、面试题和模拟面试集中在一页。本地分析不联网也能运行。",
-      duration: 8000,
+      short: "AI 诊断",
+      title: "用 AI 教练检查这份简历",
+      text: "学生把岗位 JD 和简历交给本地分析，系统给出关键词覆盖、事实缺口和优先修改项。",
+      duration: 6000,
+      action: "runAiDiagnosis",
     },
     {
-      route: "assistant",
-      aiTab: "mock",
-      selectors: [".mock-panel", "#mockChat"],
-      icon: "mic",
-      short: "模拟面试",
-      title: "AI 面试官逐题提问并点评",
-      text: "按简历和 JD 出题，回答后先点评再追问。整场记录可以保存到面试模块，生成中也能随时停止。",
-      duration: 8000,
+      route: "offers",
+      selectors: [".offer-weight-grid", ".offer-decision-bar"],
+      icon: "scale",
+      short: "调权重",
+      title: "按自己的偏好调整 Offer 权重",
+      text: "学生提高薪资福利权重，比较矩阵和当前推荐会立即重新计算。",
+      duration: 5500,
+      action: "adjustOfferWeight",
     },
     {
-      selectors: ["#commandButton"],
-      icon: "search",
-      short: "全局搜索",
-      title: "一次搜索定位投递、简历和面试内容",
-      text: "按 Ctrl+K 或点击顶部搜索，可以直接找到公司、岗位、简历正文、准备题和复盘笔记。",
-      duration: 7000,
-    },
-    {
-      route: "data",
-      selectors: ["form[data-form='profile']"],
-      icon: "user",
-      short: "求职资料",
-      title: "个人资料会进入工作台和提示词上下文",
-      text: "姓名、学校、专业、目标岗位、目标城市和每周投递目标都在这张表单里维护。",
-      duration: 7500,
-    },
-    {
-      route: "data",
-      selectors: ["form[data-form='ai-settings']"],
-      icon: "server",
-      short: "AI 设置",
-      title: "本地服务一键启用，也可以手动填接口",
-      text: "使用本机服务时可以直接读取服务端 Key。浏览器内填写的 Key 只留在当前设备，不进入 JSON 备份。",
-      duration: 8000,
-    },
-    {
-      route: "data",
-      selectors: [".backup-actions"],
-      icon: "database",
-      short: "本地备份",
-      title: "数据可以带走，也可以完整恢复",
-      text: "JSON 备份包含简历、投递、面试和设置，不包含 API Key。数据页同时提供 CSV 和面试日历导出。",
-      duration: 7500,
+      route: "dashboard",
+      selectors: [".tour-demo-task"],
+      icon: "home",
+      short: "看结果",
+      title: "回到工作台查看新任务",
+      text: "新投递的笔试下一步、新安排的面试和刚调整的 Offer 偏好都进入同一条求职时间线。",
+      duration: 5500,
+      action: "highlightDashboardTask",
     },
     {
       icon: "check",
       short: "完成",
-      title: "完整功能演示结束",
-      text: "这次自动走过了工作台、投递、简历、面试、Offer、AI 教练、搜索、个人资料、AI 设置和本地备份。",
-      duration: 7000,
+      title: "学生模拟结束",
+      text: "演示完成后会恢复演示前的数据，新增投递、阶段变化和面试记录不会留在你的真实求职档案里。",
+      duration: 5000,
     },
   ];
+
+  var TOUR_DEMO_COMPANY = "苍穹遥感科技";
+  var TOUR_DEMO_POSITION = "遥感算法工程师（校招）";
+
+  function tourWait(ms) {
+    return new Promise(function (resolve) {
+      window.setTimeout(resolve, ms);
+    });
+  }
+
+  function tourDateFromNow(days) {
+    var date = new Date();
+    date.setDate(date.getDate() + days);
+    return date.toISOString().slice(0, 10);
+  }
+
+  function tourSetField(selector, value, eventName) {
+    var field = document.querySelector(selector);
+    if (!field) return;
+    field.value = value;
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    field.dispatchEvent(new Event(eventName || "change", { bubbles: true }));
+  }
+
+  async function tourTypeText(selector, value, delay) {
+    var field = document.querySelector(selector);
+    if (!field) return;
+    field.focus({ preventScroll: true });
+    field.value = "";
+    for (var i = 0; i < value.length; i += 1) {
+      field.value += value.charAt(i);
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+      await tourWait(delay || 16);
+    }
+  }
+
+  function tourSetActionStatus(text) {
+    if (!tourState.card) return;
+    var hint = tourState.card.querySelector(".tour-auto-hint");
+    if (hint) hint.textContent = text;
+  }
+
+  function tourSetActionBusy(busy) {
+    tourState.actionRunning = busy;
+    if (!tourState.card) return;
+    tourState.card.classList.toggle("is-busy", busy);
+    tourState.card.setAttribute("aria-busy", busy ? "true" : "false");
+    tourState.card.querySelectorAll("[data-tour]").forEach(function (button) {
+      button.disabled = busy;
+    });
+  }
+
+  async function tourActionCreateApplication() {
+    openApplicationModal();
+    tourLayout(TOUR_STEPS[tourState.index]);
+    await tourWait(260);
+    tourLayout(TOUR_STEPS[tourState.index]);
+    tourSetActionStatus("正在模拟：填写一条新投递");
+    await tourTypeText("#field_company", TOUR_DEMO_COMPANY, 34);
+    await tourTypeText("#field_position", TOUR_DEMO_POSITION, 18);
+    tourSetField("#appStatus", "applied", "change");
+    tourSetField("#appPriority", "high", "change");
+    await tourTypeText("#field_city", "北京", 45);
+    await tourTypeText("#field_salary", "18K—25K", 30);
+    await tourTypeText("#field_source", "校招官网", 28);
+    tourSetField("#field_appliedAt", tourDateFromNow(0), "input");
+    tourSetField("#field_nextAction", "准备在线测评", 24);
+    tourSetField("#field_nextActionAt", tourDateFromNow(2), "input");
+    await tourTypeText("#field_contact", "校招邮箱", 28);
+    await tourTypeText("#notes", "遥感影像算法岗位，先准备在线测评和项目追问。", 8);
+    await tourWait(300);
+    var form = document.querySelector('form[data-form="application"]');
+    if (form) form.requestSubmit();
+    await tourWait(650);
+    var application = state.applications.find(function (item) {
+      return item.company === TOUR_DEMO_COMPANY && item.position === TOUR_DEMO_POSITION;
+    });
+    if (application) {
+      tourState.demoApplicationId = application.id;
+      var card = document.querySelector(
+        '[data-application-id="' + application.id + '"]'
+      );
+      if (card) card.classList.add("tour-demo-application");
+    }
+  }
+
+  async function tourActionAdvanceApplication() {
+    var application = state.applications.find(function (item) {
+      return item.id === tourState.demoApplicationId;
+    });
+    if (!application) return;
+    tourSetActionStatus("正在模拟：把投递推进到笔试");
+    updateApplicationStatus(application.id, "written");
+    await tourWait(600);
+    var card = document.querySelector(
+      '.kanban-column[data-drop-status="written"] [data-application-id="' +
+        application.id +
+        '"]'
+    );
+    if (card) card.classList.add("tour-demo-application");
+  }
+
+  async function tourActionCompareResumes() {
+    if (state.resumes.length < 2) return;
+    tourSetActionStatus("正在模拟：打开双版本简历对比");
+    ui.compareIds = state.resumes.slice(0, 2).map(function (resume) {
+      return resume.id;
+    });
+    renderPage();
+    await tourWait(320);
+    openCompareModal();
+    tourLayout(TOUR_STEPS[tourState.index]);
+    await tourWait(320);
+    tourLayout(TOUR_STEPS[tourState.index]);
+  }
+
+  async function tourActionScheduleInterview() {
+    if (modalRoot.children.length) closeModal();
+    tourSetActionStatus("正在模拟：填写面试安排");
+    openInterviewModal(null, tourState.demoApplicationId);
+    tourLayout(TOUR_STEPS[tourState.index]);
+    await tourWait(280);
+    tourLayout(TOUR_STEPS[tourState.index]);
+    tourSetField("#linkedApplication", tourState.demoApplicationId, "change");
+    tourSetField("#field_date", tourDateFromNow(6), "input");
+    tourSetField("#field_time", "14:00", "input");
+    tourSetField("#interviewType", "技术面", "change");
+    tourSetField("#field_round", "一面", "input");
+    tourSetField("#field_location", "线上会议", "input");
+    tourSetField(
+      "#prepQuestions",
+      "1. 说明影像预处理和样本划分流程。\n2. 解释 mIoU、总体精度和 Kappa 的区别。\n3. 讲清项目中哪些工作由本人完成。",
+      "input"
+    );
+    tourSetField("#confidence", "4", "change");
+    await tourWait(350);
+    var form = document.querySelector('form[data-form="interview"]');
+    if (form) form.requestSubmit();
+    await tourWait(650);
+    var interview = state.interviews.find(function (item) {
+      return (
+        item.applicationId === tourState.demoApplicationId &&
+        item.date === tourDateFromNow(6)
+      );
+    });
+    if (interview) {
+      tourState.demoInterviewId = interview.id;
+      var card = document.querySelector(
+        '[data-interview-id="' + interview.id + '"]'
+      );
+      if (card) card.classList.add("tour-demo-interview");
+    }
+  }
+
+  async function tourActionOpenInterviewPrep() {
+    if (!tourState.demoInterviewId) return;
+    tourSetActionStatus("正在模拟：打开面试准备单");
+    openInterviewPreparation(tourState.demoInterviewId);
+    tourLayout(TOUR_STEPS[tourState.index]);
+    await tourWait(320);
+    tourLayout(TOUR_STEPS[tourState.index]);
+  }
+
+  async function tourActionRunAiDiagnosis() {
+    if (modalRoot.children.length) closeModal();
+    tourSetActionStatus("正在模拟：运行本地简历诊断");
+    ui.aiTab = "resume";
+    ui.aiDraft.company = TOUR_DEMO_COMPANY;
+    ui.aiDraft.role = TOUR_DEMO_POSITION;
+    ui.aiDraft.resumeId = getDefaultResume() ? getDefaultResume().id : "";
+    ui.aiDraft.jd =
+      "负责遥感影像预处理、样本构建、模型训练与精度评价。要求熟悉 Python、PyTorch、GDAL，理解语义分割、mIoU、坐标系统和空间数据质量检查。";
+    renderPage();
+    await tourWait(360);
+    runLocalAssistant();
+    await tourWait(600);
+    tourLayout(TOUR_STEPS[tourState.index]);
+  }
+
+  async function tourActionAdjustOfferWeight() {
+    tourSetActionStatus("正在模拟：提高薪资福利权重");
+    var input = document.querySelector('[data-offer-weight="compensation"]');
+    if (!input) return;
+    input.value = "5";
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    await tourWait(450);
+    tourLayout(TOUR_STEPS[tourState.index]);
+  }
+
+  async function tourActionHighlightDashboardTask() {
+    tourSetActionStatus("正在模拟：确认新增事项进入工作台");
+    var task = Array.from(document.querySelectorAll(".task-row")).find(function (row) {
+      return row.textContent.includes(TOUR_DEMO_COMPANY);
+    });
+    if (task) task.classList.add("tour-demo-task");
+    await tourWait(220);
+  }
+
+  var TOUR_ACTIONS = {
+    createApplication: tourActionCreateApplication,
+    advanceApplication: tourActionAdvanceApplication,
+    compareResumes: tourActionCompareResumes,
+    scheduleInterview: tourActionScheduleInterview,
+    openInterviewPrep: tourActionOpenInterviewPrep,
+    runAiDiagnosis: tourActionRunAiDiagnosis,
+    adjustOfferWeight: tourActionAdjustOfferWeight,
+    highlightDashboardTask: tourActionHighlightDashboardTask,
+  };
 
   var tourState = {
     active: false,
@@ -5468,6 +5641,12 @@
     tickTimer: null,
     paused: false,
     hoverPaused: false,
+    actionRunning: false,
+    actionToken: 0,
+    stateSnapshot: null,
+    uiSnapshot: null,
+    demoApplicationId: "",
+    demoInterviewId: "",
   };
 
   function tourIsActive() {
@@ -5617,6 +5796,25 @@
   function tourLayout(step) {
     var card = tourState.card;
     var spotlight = tourState.spotlight;
+    var modal = document.querySelector(".modal-layer .modal");
+    if (modal && window.innerWidth >= 1100) {
+      var modalRect = modal.getBoundingClientRect();
+      spotlight.style.display = "block";
+      spotlight.style.top = modalRect.top - 8 + "px";
+      spotlight.style.left = modalRect.left - 8 + "px";
+      spotlight.style.width = modalRect.width + 16 + "px";
+      spotlight.style.height = modalRect.height + 16 + "px";
+      var modalCardWidth = Math.min(500, window.innerWidth - modalRect.right - 56);
+      var modalCardHeight = card.offsetHeight || 280;
+      card.style.transform = "";
+      card.style.width = modalCardWidth + "px";
+      card.style.left = window.innerWidth - modalCardWidth - 24 + "px";
+      card.style.top =
+        Math.max(24, Math.min(modalRect.top, window.innerHeight - modalCardHeight - 24)) +
+        "px";
+      card.focus({ preventScroll: true });
+      return;
+    }
     var target = tourFindTarget(step);
     if (!target) {
       spotlight.style.display = "none";
@@ -5710,7 +5908,12 @@
   function tourScheduleAuto() {
     tourClearAuto();
     if (!tourIsActive()) return;
-    if (tourState.paused || tourState.hoverPaused || document.hidden) {
+    if (
+      tourState.actionRunning ||
+      tourState.paused ||
+      tourState.hoverPaused ||
+      document.hidden
+    ) {
       tourUpdateAutoState(0);
       return;
     }
@@ -5728,7 +5931,7 @@
   }
 
   function tourTogglePause() {
-    if (!tourIsActive()) return;
+    if (!tourIsActive() || tourState.actionRunning) return;
     tourState.paused = !tourState.paused;
     tourState.hoverPaused = false;
     tourClearAuto();
@@ -5755,6 +5958,7 @@
     var step = TOUR_STEPS[index];
     if (!step) return;
     tourClearAuto();
+    var actionToken = ++tourState.actionToken;
     var tabChanged = false;
     if (step.aiTab && ui.aiTab !== step.aiTab) {
       ui.aiTab = step.aiTab;
@@ -5762,27 +5966,49 @@
     }
     tourState.index = index;
     tourRenderCard(step, index);
-    var paint = function () {
-      if (tourIsActive()) {
-        tourLayout(step);
-        tourScheduleAuto();
+    var paint = function (scheduleAuto) {
+      if (!tourIsActive() || actionToken !== tourState.actionToken) return;
+      tourLayout(step);
+      if (scheduleAuto) tourScheduleAuto();
+    };
+    var proceed = function () {
+      if (!tourIsActive() || actionToken !== tourState.actionToken) return;
+      paint(false);
+      var action = step.action && TOUR_ACTIONS[step.action];
+      if (!action) {
+        paint(true);
+        return;
       }
+      tourSetActionBusy(true);
+      tourSetActionStatus("正在模拟学生操作");
+      Promise.resolve(action())
+        .then(function () {
+          if (!tourIsActive() || actionToken !== tourState.actionToken) return;
+          tourSetActionBusy(false);
+          paint(true);
+        })
+        .catch(function (error) {
+          console.warn("演示操作失败", error);
+          if (!tourIsActive() || actionToken !== tourState.actionToken) return;
+          tourSetActionBusy(false);
+          paint(true);
+        });
     };
     if (step.route && step.route !== ui.route) {
       window.location.hash = "#" + step.route;
       tourWaitRoute(step.route, function () {
-        window.requestAnimationFrame(paint);
+        window.requestAnimationFrame(proceed);
       });
     } else if (tabChanged) {
       renderPage();
-      window.requestAnimationFrame(paint);
+      window.requestAnimationFrame(proceed);
     } else {
-      window.requestAnimationFrame(paint);
+      window.requestAnimationFrame(proceed);
     }
   }
 
   function tourNext() {
-    if (!tourIsActive()) return;
+    if (!tourIsActive() || tourState.actionRunning) return;
     tourClearAuto();
     if (tourState.index >= TOUR_STEPS.length - 1) {
       tourEnd();
@@ -5792,7 +6018,7 @@
   }
 
   function tourPrev() {
-    if (!tourIsActive()) return;
+    if (!tourIsActive() || tourState.actionRunning) return;
     tourClearAuto();
     tourGoTo(Math.max(0, tourState.index - 1));
   }
@@ -5806,6 +6032,8 @@
   function tourEnd() {
     if (!tourState.active) return;
     tourClearAuto();
+    tourState.actionToken += 1;
+    tourState.actionRunning = false;
     tourState.active = false;
     tourState.index = -1;
     tourState.hoverPaused = false;
@@ -5818,6 +6046,18 @@
     tourState.flow = null;
     tourState.card = null;
     document.body.classList.remove("is-tour");
+    if (modalRoot.children.length) closeModal();
+    if (tourState.stateSnapshot) {
+      state = Store.save(tourState.stateSnapshot);
+      ui = JSON.parse(JSON.stringify(tourState.uiSnapshot));
+      history.replaceState(null, "", "#" + ui.route);
+      renderPage();
+      showToast("演示操作已恢复，原数据未改变");
+    }
+    tourState.stateSnapshot = null;
+    tourState.uiSnapshot = null;
+    tourState.demoApplicationId = "";
+    tourState.demoInterviewId = "";
   }
 
   function tourStart() {
@@ -5826,16 +6066,16 @@
       tourEnd();
       return;
     }
-    if (
-      !state.applications.length &&
-      !state.resumes.length &&
-      !state.interviews.length
-    ) {
-      state = Store.seedDemo();
-      ui.aiDraft.resumeId = getDefaultResume() ? getDefaultResume().id : "";
-      renderPage();
-      showToast("演示数据已加载");
-    }
+    if (modalRoot.children.length) closeModal();
+    tourState.stateSnapshot = JSON.parse(JSON.stringify(state));
+    tourState.uiSnapshot = JSON.parse(JSON.stringify(ui));
+    tourState.demoApplicationId = "";
+    tourState.demoInterviewId = "";
+    tourState.actionToken += 1;
+    state = Store.seedDemo();
+    ui.aiDraft.resumeId = getDefaultResume() ? getDefaultResume().id : "";
+    renderPage();
+    showToast("演示数据已加载，结束后恢复原数据");
     tourState.paused = tourPrefersReducedMotion();
     tourState.hoverPaused = false;
     tourState.active = true;
@@ -5848,6 +6088,12 @@
     "keydown",
     function (event) {
       if (!tourIsActive()) return;
+      if (tourState.actionRunning) {
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        return;
+      }
       var handled = false;
       if (event.key === "Escape") {
         tourEnd();
