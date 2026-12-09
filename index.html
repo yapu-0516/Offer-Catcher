@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Offer捕手本地工作台：投递看板、简历版本、面试复盘与求职数据管理。"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Offer捕手 · 本地求职工作台</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b6e66'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='42' font-weight='700' fill='%23ffffff'%3EO%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap"
+    />
+    <link rel="stylesheet" href="./assets/styles.css" />
+    <script>
+      // 首帧前同步读取主题与登录状态，避免深色闪白或登录页/工作台互相闪露
+      (function () {
+        try {
+          var saved = JSON.parse(
+            localStorage.getItem("offer_catcher_local_v2") || "null"
+          );
+          if (saved && saved.settings && saved.settings.theme === "dark") {
+            document.documentElement.dataset.theme = "dark";
+          }
+          var session = JSON.parse(
+            localStorage.getItem("offer_catcher_session_v1") || "null"
+          );
+          document.documentElement.dataset.auth =
+            session && session.signedIn ? "signed-in" : "guest";
+        } catch (error) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">跳到主要内容</a>
+    <div class="boot-splash" id="bootSplash" aria-hidden="true">
+      <span class="boot-mark">O</span>
+      <p class="boot-name">Offer捕手</p>
+      <p class="boot-tag">本地求职工作台</p>
+      <span class="boot-rule"></span>
+    </div>
+    <section class="auth-screen" id="authScreen" aria-labelledby="authTitle">
+      <div class="auth-shell">
+        <div class="auth-brand">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span class="brand-copy">
+            <strong>Offer捕手</strong>
+            <small>本地求职工作台</small>
+          </span>
+        </div>
+        <div class="auth-grid">
+          <div class="auth-card">
+            <p class="eyebrow">虚拟账号登录</p>
+            <h1 class="auth-title" id="authTitle">先登录，<br />祝你早日上岸。</h1>
+            <form class="auth-form" id="authForm" novalidate>
+              <div class="field">
+                <label for="authAccount">账号</label>
+                <input
+                  class="form-control"
+                  id="authAccount"
+                  name="account"
+                  type="text"
+                  autocomplete="username"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="demo@offer-catcher.local"
+                />
+              </div>
+              <div class="field">
+                <label for="authPassword">密码</label>
+                <input
+                  class="form-control"
+                  id="authPassword"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="至少 6 位"
+                />
+              </div>
+              <p class="auth-error" id="authError" role="status" aria-live="polite"></p>
+              <div class="auth-actions">
+                <button class="button button-primary button-block" id="authSubmit" type="submit">
+                  登录
+                </button>
+                <button class="button button-secondary button-block" id="authDemoButton" type="button">
+                  <span class="auth-demo-icon" aria-hidden="true"></span>
+                  一键演示
+                </button>
+              </div>
+              <p class="auth-note">
+                虚拟登录只在本机生效：不校验真实身份，不保存密码，也不会把账号发送到网络。
+              </p>
+            </form>
+          </div>
+          <aside class="auth-flow" aria-label="演示工作流">
+            <div class="flow-head">
+              <span class="flow-head-title">
+                <span class="flow-head-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                    <path d="M10 6.5h4a3 3 0 0 1 3 3v4" />
+                  </svg>
+                </span>
+                演示工作流
+              </span>
+              <span class="flow-head-meta" id="authFlowMeta">待运行</span>
+            </div>
+            <div class="flow-rail" id="authFlowRail"></div>
+            <p class="flow-foot" id="authFlowFoot">工作流就绪，等待执行。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div id="app" class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="主导航">
+        <a class="brand" href="#dashboard" aria-label="Offer捕手首页">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span class="brand-copy">
+            <strong>Offer捕手</strong>
+            <small>本地求职工作台</small>
+          </span>
+        </a>
+        <nav class="primary-nav" id="primaryNav"></nav>
+        <div class="sidebar-note">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          <div>
+            <strong>仅保存在本机</strong>
+            <p>不会上传简历、岗位或面试记录</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <button
+            class="icon-button mobile-menu"
+            id="mobileMenuButton"
+            type="button"
+            aria-label="打开导航"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          ></button>
+          <div class="page-heading">
+            <span class="eyebrow" id="pageEyebrow">工作台</span>
+            <h1 id="pageTitle">今日工作台</h1>
+          </div>
+          <div class="topbar-actions">
+            <button
+              class="button button-secondary tour-trigger"
+              id="tourButton"
+              type="button"
+              data-action="tour-start"
+            >
+              一键演示
+            </button>
+            <button
+              class="command-trigger"
+              id="commandButton"
+              type="button"
+              data-action="open-command"
+              aria-label="全局搜索"
+              aria-haspopup="dialog"
+              aria-keyshortcuts="Control+K Meta+K"
+              title="全局搜索（Ctrl+K）"
+            ></button>
+            <span class="today-stamp" id="todayStamp"></span>
+            <button class="icon-button" id="themeButton" type="button" aria-label="切换明暗主题"></button>
+            <button class="button button-primary desktop-quick-add" id="quickAddButton" type="button">
+              新增投递
+            </button>
+          </div>
+        </header>
+
+        <main id="mainContent" class="main-content" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+    <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+    <div id="modalRoot"></div>
+    <div id="liveRegion" class="sr-only" aria-live="polite"></div>
+
+    <script src="./assets/store.js"></script>
+    <script src="./assets/app.js"></script>
+  </body>
+</html>
